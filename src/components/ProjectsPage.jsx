@@ -1,23 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import CtaSection from './CtaSection';
 import { fetchLiveProjects, DEFAULT_PROJECTS } from '../services/portfolioService';
-
-// High-resolution project image assets
-import project1 from '../assets/project-1.jpg';
-import project2 from '../assets/project-2.jpg';
-import project3 from '../assets/project-3.jpg';
-import project4 from '../assets/project-4.jpg';
-import project5 from '../assets/project-5.jpg';
-import project6 from '../assets/project-6.jpg';
-
-const PROJECT_IMAGE_MAP = {
-  0: project1,
-  1: project2,
-  2: project3,
-  3: project4,
-  4: project5,
-  5: project6,
-};
+import ProjectIconStage from './ProjectIconStage';
 
 export default function ProjectsPage({ onStartProject }) {
   const [projects, setProjects] = useState(DEFAULT_PROJECTS);
@@ -94,8 +78,7 @@ export default function ProjectsPage({ onStartProject }) {
         <div className="projects-grid-container">
           <div className="projects-masonry-list">
             {filteredProjects.map((proj, idx) => {
-              const fallbackImage = PROJECT_IMAGE_MAP[idx % 6] || project1;
-              const imageSrc = proj.imageUrl && proj.imageUrl.startsWith('http') ? proj.imageUrl : fallbackImage;
+              const cardIndex = proj.id || String(idx + 1).padStart(2, '0');
               return (
                 <article key={proj.id || idx} className="projects-card-item">
                   <div className="projects-card-media-box">
@@ -104,14 +87,14 @@ export default function ProjectsPage({ onStartProject }) {
                       target={proj.link?.startsWith('http') ? '_blank' : '_self'}
                       rel="noreferrer"
                       className="projects-card-media-link"
+                      aria-label={`View ${proj.title}`}
                     >
-                      <img
-                        src={imageSrc}
-                        alt={proj.title}
-                        className="projects-card-image"
-                        loading="lazy"
+                      <ProjectIconStage
+                        title={proj.title}
+                        category={proj.category}
+                        badge={proj.badge || proj.category}
+                        index={cardIndex}
                       />
-                      <div className="projects-card-overlay" />
                     </a>
                   </div>
 

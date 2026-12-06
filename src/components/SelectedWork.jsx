@@ -1,13 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { fetchLiveProjects } from '../services/portfolioService';
-import proj1 from '../assets/project-1.jpg';
-import proj2 from '../assets/project-2.jpg';
-import proj3 from '../assets/project-3.jpg';
-import proj4 from '../assets/project-4.jpg';
-import proj5 from '../assets/project-5.jpg';
-import proj6 from '../assets/project-6.jpg';
-
-const PROJECT_IMAGE_MAP = [proj1, proj2, proj3, proj4, proj5, proj6];
+import ProjectIconStage from './ProjectIconStage';
 
 const INITIAL_PROJECTS = [
   {
@@ -15,7 +8,6 @@ const INITIAL_PROJECTS = [
     cost: 'WORDPRESS WEBSITE',
     title: 'ACCUBIC LABS',
     category: '(PHARMA PRODUCT CATALOG)',
-    image: proj1,
     link: 'https://hivends.org/accubic-labs/',
   },
   {
@@ -23,7 +15,6 @@ const INITIAL_PROJECTS = [
     cost: 'UI/UX MOCKUP',
     title: 'GRANMED LABS',
     category: '(HEALTHCARE WEBSITE UI)',
-    image: proj2,
     link: 'https://hivends.org/mockup/granmed-labs/',
   },
   {
@@ -31,7 +22,6 @@ const INITIAL_PROJECTS = [
     cost: 'UI/UX MOCKUP',
     title: 'GMH PHARMACEUTICALS',
     category: '(MANUFACTURING WEBSITE)',
-    image: proj3,
     link: 'https://hivends.org/mockup/gmh-pharmaceuticals/',
   },
   {
@@ -39,7 +29,6 @@ const INITIAL_PROJECTS = [
     cost: 'FIGMA TO CODE',
     title: 'ZERDIA HEALTHCARE',
     category: '(HEALTHCARE PORTAL UI)',
-    image: proj4,
     link: 'https://hivends.org/mockup/zerdia/',
   },
   {
@@ -47,7 +36,6 @@ const INITIAL_PROJECTS = [
     cost: 'UI/UX MOCKUP',
     title: 'BLACK MANGO',
     category: '(VETERINARY HEALTHCARE)',
-    image: proj5,
     link: 'https://hivends.org/mockup/black-mango/',
   },
   {
@@ -55,7 +43,6 @@ const INITIAL_PROJECTS = [
     cost: 'FRONTEND & THEMES',
     title: 'CUSTOM CLIENT PORTALS',
     category: '(WORDPRESS CUSTOMIZATION)',
-    image: proj6,
     link: '#contact',
   },
 ];
@@ -73,7 +60,6 @@ export default function SelectedWork({ onExplore }) {
             cost: p.cost || p.badge || 'CLIENT PROJECT',
             title: p.title,
             category: p.category ? `(${p.category.toUpperCase()})` : '',
-            image: (p.imageUrl && p.imageUrl.startsWith('http')) ? p.imageUrl : PROJECT_IMAGE_MAP[idx % 6],
             link: p.link || '#',
           }));
           setProjects(mapped);
@@ -128,11 +114,11 @@ export default function SelectedWork({ onExplore }) {
                   style={{ display: 'block', width: '100%', height: '100%' }}
                   title={`View ${p.title}`}
                 >
-                  <img
-                    src={p.image}
-                    alt={p.title}
-                    className="work-card-image"
-                    loading="lazy"
+                  <ProjectIconStage
+                    title={p.title}
+                    category={p.category}
+                    badge={p.cost}
+                    index={p.id}
                   />
                 </a>
               </div>

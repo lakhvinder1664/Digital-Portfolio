@@ -85,7 +85,52 @@ export const DEFAULT_PROJECTS = [
     year: '2026',
     author: 'Lakhvinder Singh',
   },
+  {
+    id: '06',
+    title: 'Custom Client Portals – Frontend & WordPress',
+    category: 'Frontend & WordPress',
+    badge: 'FRONTEND & THEMES',
+    description:
+      'Custom WordPress theme builds, responsive frontend interfaces, and tailored client portals engineered for speed and maintainability.',
+    link: '#contact',
+    tags: ['React', 'WordPress', 'Custom Themes', 'Responsive UI'],
+    year: '2026',
+    author: 'Lakhvinder Singh',
+  },
 ];
+
+/**
+ * Deduplicate projects by normalized URL or base project title so live Firestore
+ * entries never render duplicate cards for the same client project.
+ */
+export function deduplicateProjects(projects = []) {
+  const seenLinks = new Set();
+  const seenTitles = new Set();
+  const unique = [];
+
+  for (const item of projects) {
+    if (!item || !item.title) continue;
+    const rawLink = (item.link || '').trim().toLowerCase().replace(/\/+$/, '');
+    const isRealLink = rawLink.startsWith('http');
+    const baseTitle = item.title
+      .split(/[–—-]/)[0]
+      .trim()
+      .toLowerCase()
+      .replace(/\s+/g, ' ');
+
+    if (isRealLink && seenLinks.has(rawLink)) continue;
+    if (baseTitle && seenTitles.has(baseTitle)) continue;
+
+    if (isRealLink) seenLinks.add(rawLink);
+    if (baseTitle) seenTitles.add(baseTitle);
+    unique.push(item);
+  }
+
+  return unique.map((item, idx) => ({
+    ...item,
+    id: String(idx + 1).padStart(2, '0'),
+  }));
+}
 
 /**
  * Submit contact inquiry to Firestore + FormSubmit email + generate WhatsApp link
@@ -254,7 +299,8 @@ export async function fetchLiveProjects() {
       };
     });
 
-    return fetched.length > 0 ? fetched : DEFAULT_PROJECTS;
+    const uniqueProjects = deduplicateProjects(fetched);
+    return uniqueProjects.length > 0 ? uniqueProjects : DEFAULT_PROJECTS;
   } catch (err) {
     console.warn('Error fetching live projects from Firestore, using default projects:', err);
     return DEFAULT_PROJECTS;
