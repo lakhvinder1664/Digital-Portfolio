@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import aboutImg from '../assets/about-portrait.jpeg';
 
-const CV_PDF_URL = '/LAKHVINDER_SINGH-CV_Resume_2026-11-24.pdf';
-const CV_FILE_NAME = 'LAKHVINDER_SINGH-CV_Resume_2026-11-24.pdf';
+const CV_PDF_URL = '/Lakhvinder-Singh-CV.pdf';
+const CV_FILE_NAME = 'Lakhvinder-Singh-CV.pdf';
 
 const AWARDS = [
   { id: '1', title: 'FRONTEND & BOOTSTRAP INTERFACES', year: 'CORE FOCUS', hasArrow: true },
