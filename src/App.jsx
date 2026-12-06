@@ -139,7 +139,10 @@ export default function App() {
             <SkillsStackSection />
             <TestimonialsSection />
             <FaqSection />
-            <CtaSection onStartProject={() => handleNavigate('brief')} />
+            <CtaSection
+              onStartProject={() => handleNavigate('brief')}
+              onContact={() => handleNavigate('contact')}
+            />
           </>
         )}
       </main>

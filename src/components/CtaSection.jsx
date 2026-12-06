@@ -1,7 +1,21 @@
 import React from 'react';
 import ctaImg from '../assets/cta-portrait.jpeg';
 
-export default function CtaSection() {
+export default function CtaSection({ onStartProject, onContact }) {
+  const handleBriefClick = (e) => {
+    if (onStartProject) {
+      e.preventDefault();
+      onStartProject();
+    }
+  };
+
+  const handleContactClick = (e) => {
+    if (onContact) {
+      e.preventDefault();
+      onContact();
+    }
+  };
+
   return (
     <section className="portfolio-cta-section" id="contact">
       <div className="cta-inner">
@@ -17,9 +31,25 @@ export default function CtaSection() {
               &ldquo;COLLABORATE WITH ME FOR FRONTEND DEVELOPMENT, WORDPRESS WEBSITES &amp; CLEAN UI.&rdquo;
             </p>
 
-            <a href="#contact" className="cta-contact-btn">
-              START A PROJECT
-            </a>
+            <div className="cta-actions-row">
+              <a
+                href="#/start-project"
+                onClick={handleBriefClick}
+                className="cta-contact-btn"
+              >
+                START A PROJECT (BRIEF) ↗
+              </a>
+              <a
+                href="#/contact"
+                onClick={handleContactClick}
+                className="cta-contact-outline-btn"
+              >
+                QUICK CONTACT ↗
+              </a>
+            </div>
+            <p className="cta-helper-note">
+              Need a website quote? Fill the Project Brief. Have a quick question? Use Quick Contact.
+            </p>
           </div>
 
           {/* Social Links Row */}
