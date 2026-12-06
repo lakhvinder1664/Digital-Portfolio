@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import aboutImg from '../assets/about-portrait.jpeg';
-import cvPdf from '../assets/Lakhvinder_Singh_Web_Developer_CV.pdf';
+
+const CV_PDF_URL = '/LAKHVINDER_SINGH-CV_Resume_2026-11-24.pdf';
+const CV_FILE_NAME = 'LAKHVINDER_SINGH-CV_Resume_2026-11-24.pdf';
 
 const AWARDS = [
   { id: '1', title: 'FRONTEND & BOOTSTRAP INTERFACES', year: 'CORE FOCUS', hasArrow: true },
@@ -12,11 +14,11 @@ const AWARDS = [
 export default function AboutSection() {
   const [activeAward, setActiveAward] = useState('1');
 
-  const handleDownload = (e) => {
+  const handleDownload = () => {
     // Ensures download initiates even if browser tries to navigate
     const link = document.createElement('a');
-    link.href = cvPdf;
-    link.download = 'Lakhvinder_Singh_Web_Developer_CV.pdf';
+    link.href = CV_PDF_URL;
+    link.download = CV_FILE_NAME;
     link.target = '_blank';
     document.body.appendChild(link);
     link.click();
@@ -58,8 +60,8 @@ export default function AboutSection() {
 
             <div className="about-resume-wrap">
               <a
-                href={cvPdf}
-                download="Lakhvinder_Singh_Web_Developer_CV.pdf"
+                href={CV_PDF_URL}
+                download={CV_FILE_NAME}
                 className="about-download-btn"
                 target="_blank"
                 rel="noreferrer"
