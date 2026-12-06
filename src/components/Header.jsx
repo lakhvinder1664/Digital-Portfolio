@@ -106,14 +106,8 @@ export default function Header({ currentPage = 'home', onNavigate }) {
     setActiveItem(item.id);
     setMenuOpen(false);
 
-    if (item.id === '01') {
-      if (onNavigate) onNavigate('home');
-    } else if (item.id === '02') {
-      if (onNavigate) onNavigate('services');
-    } else if (item.id === '03') {
-      if (onNavigate) onNavigate('projects');
-    } else if (item.id === '04') {
-      if (onNavigate) onNavigate('contact');
+    if (onNavigate && item.page) {
+      onNavigate(item.page);
     }
   };
 
@@ -148,11 +142,11 @@ export default function Header({ currentPage = 'home', onNavigate }) {
                 ( PROJECTS )
               </a>
               <a
-                href="#contact"
+                href="#/start-project"
                 className="header-text-link"
                 onClick={handleStartProjectClick}
               >
-                ( START A PROJECT )
+                ( NEED A WEBSITE )
               </a>
             </nav>
 
