@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import processImg from '../assets/process-method.jpg';
+import processImg from '../assets/process-method.png';
 
 const STEPS = [
   {
