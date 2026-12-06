@@ -11,7 +11,7 @@ const FAQ_DATA = [
     id: 2,
     question: 'WHAT TECHNOLOGIES DO YOU USE FOR DEVELOPMENT?',
     answer:
-      'My core stack includes HTML5, CSS3, JavaScript, Bootstrap 5, PHP, WordPress, WooCommerce, and ACF, with Figma for UI design and Git for version control.',
+      'My core stack includes React, JavaScript, HTML5, CSS3, Bootstrap 5, PHP, and WordPress, along with Figma for UI design and Git for version control.',
   },
   {
     id: 3,
@@ -23,7 +23,7 @@ const FAQ_DATA = [
     id: 4,
     question: 'CAN YOU CUSTOMIZE EXISTING WORDPRESS THEMES AND PLUGINS?',
     answer:
-      'Yes, I modify existing WordPress themes, edit PHP templates, style WooCommerce catalogues, configure custom post types, and resolve plugin conflicts.',
+      'Yes, I modify existing WordPress themes, edit PHP templates, customize product catalogues, configure custom layouts, and resolve plugin conflicts.',
   },
   {
     id: 5,

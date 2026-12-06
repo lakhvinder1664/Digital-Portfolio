@@ -50,12 +50,12 @@ const STACK_DATA = [
     logoType: 'wordpress',
   },
   {
-    name: 'WOOCOMMERCE & ACF',
-    category: '[ COMMERCE & FIELDS ]',
-    role: 'PRODUCT CATALOGUES & CUSTOM FIELDS',
+    name: 'REACT',
+    category: '[ FRONTEND LIBRARY ]',
+    role: 'COMPONENT-BASED INTERACTIVE UI',
     description:
-      'Structured product listings, custom post types, ACF field groups, pharmaceutical catalogues, and inquiry workflows.',
-    logoType: 'woocommerce',
+      'Building modular, fast single-page applications, reusable UI components, state-driven interfaces, and smooth client experiences.',
+    logoType: 'react',
   },
   {
     name: 'FIGMA',
@@ -151,11 +151,12 @@ export default function SkillsStackSection() {
                     />
                   </svg>
                 )}
-                {item.logoType === 'woocommerce' && (
-                  <svg viewBox="0 0 32 32" width="32" height="32">
-                    <rect width="32" height="32" rx="6" fill="#96588A" />
-                    <path d="M7 11h18c.8 0 1.5.7 1.5 1.5v9c0 .8-.7 1.5-1.5 1.5H7c-.8 0-1.5-.7-1.5-1.5v-9C5.5 11.7 6.2 11 7 11z" fill="#7F54B3" />
-                    <text x="16" y="19.5" fontSize="10" fontWeight="900" fill="#FFFFFF" textAnchor="middle" fontFamily="Georgia, serif">W</text>
+                {item.logoType === 'react' && (
+                  <svg viewBox="0 0 32 32" width="32" height="32" fill="none">
+                    <circle cx="16" cy="16" r="2.6" fill="#61DAFB" />
+                    <ellipse cx="16" cy="16" rx="13" ry="5" stroke="#61DAFB" strokeWidth="1.6" />
+                    <ellipse cx="16" cy="16" rx="13" ry="5" stroke="#61DAFB" strokeWidth="1.6" transform="rotate(60 16 16)" />
+                    <ellipse cx="16" cy="16" rx="13" ry="5" stroke="#61DAFB" strokeWidth="1.6" transform="rotate(120 16 16)" />
                   </svg>
                 )}
                 {item.logoType === 'figma' && (

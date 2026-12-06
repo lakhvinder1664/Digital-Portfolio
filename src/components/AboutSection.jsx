@@ -6,7 +6,7 @@ const CV_FILE_NAME = 'Lakhvinder-Singh-CV.pdf';
 
 const AWARDS = [
   { id: '1', title: 'FRONTEND & BOOTSTRAP INTERFACES', year: 'CORE FOCUS', hasArrow: true },
-  { id: '2', title: 'WORDPRESS THEMES & WOOCOMMERCE', year: 'DEVELOPMENT', hasArrow: true },
+  { id: '2', title: 'WORDPRESS THEMES & CUSTOMIZATION', year: 'DEVELOPMENT', hasArrow: true },
   { id: '3', title: 'PHARMA & BUSINESS WEBSITES', year: 'CLIENT BUILDS', hasArrow: true },
   { id: '4', title: 'FIGMA TO RESPONSIVE WEBPAGES', year: 'UI IMPLEMENTATION', hasArrow: true },
 ];

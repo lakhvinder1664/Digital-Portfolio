@@ -272,8 +272,8 @@ export default function ServiceBriefPage() {
                       <option value="Redesigning an existing website">
                         Redesigning an existing website
                       </option>
-                      <option value="WordPress / WooCommerce customization">
-                        WordPress / WooCommerce customization
+                      <option value="WordPress theme customization">
+                        WordPress theme customization
                       </option>
                       <option value="Figma to responsive webpage (UI/UX)">
                         Figma to responsive webpage (UI/UX)
@@ -333,7 +333,7 @@ export default function ServiceBriefPage() {
                       className="contact-select-input"
                     >
                       <option value="I'm not sure">I&apos;m not sure</option>
-                      <option value="WordPress / WooCommerce">WordPress / WooCommerce</option>
+                      <option value="WordPress">WordPress</option>
                       <option value="React / Custom Frontend">React / Custom Frontend</option>
                       <option value="HTML / CSS / Bootstrap">HTML / CSS / Bootstrap</option>
                     </select>
