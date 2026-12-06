@@ -252,7 +252,7 @@ export async function subscribeNewsletter(email) {
  */
 export async function fetchLiveProjects() {
   try {
-    const res = await fetch(`${FIRESTORE_BASE}/posts`);
+    const res = await fetch(`${FIRESTORE_BASE}/posts?pageSize=100`, { cache: 'no-store' });
     if (!res.ok) return DEFAULT_PROJECTS;
 
     const data = await res.json();
@@ -292,6 +292,7 @@ export async function fetchLiveProjects() {
         link: f.link?.stringValue || '#',
         imageUrl: f.imageUrl?.stringValue || '',
         tags,
+        createdAt: f.createdAt?.timestampValue || doc.createTime || '',
         year: f.createdAt?.timestampValue
           ? new Date(f.createdAt.timestampValue).getFullYear().toString()
           : '2026',
@@ -299,6 +300,7 @@ export async function fetchLiveProjects() {
       };
     });
 
+    fetched.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
     const uniqueProjects = deduplicateProjects(fetched);
     return uniqueProjects.length > 0 ? uniqueProjects : DEFAULT_PROJECTS;
   } catch (err) {
@@ -342,6 +344,8 @@ export async function adminLogin(email, password) {
   const user = {
     email: data.email,
     idToken: data.idToken,
+    refreshToken: data.refreshToken,
+    expiresAt: Date.now() + Number(data.expiresIn || 3600) * 1000,
     localId: data.localId,
     loggedInAt: Date.now(),
   };
@@ -364,16 +368,58 @@ export function adminLogout() {
 }
 
 /**
+ * Returns a valid Firebase ID token, refreshing it automatically if expired.
+ */
+async function getValidAdminToken() {
+  const admin = getStoredAdmin();
+  if (!admin) return '';
+
+  const isExpired = !admin.expiresAt || Date.now() >= admin.expiresAt - 60_000;
+  if (!isExpired && admin.idToken) return admin.idToken;
+
+  if (!admin.refreshToken) return admin.idToken || '';
+
+  try {
+    const res = await fetch(`https://securetoken.googleapis.com/v1/token?key=${FIREBASE_API_KEY}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: `grant_type=refresh_token&refresh_token=${encodeURIComponent(admin.refreshToken)}`,
+    });
+    if (!res.ok) return admin.idToken || '';
+    const data = await res.json();
+    const updated = {
+      ...admin,
+      idToken: data.id_token,
+      refreshToken: data.refresh_token || admin.refreshToken,
+      expiresAt: Date.now() + Number(data.expires_in || 3600) * 1000,
+    };
+    localStorage.setItem('portfolio_admin_auth', JSON.stringify(updated));
+    return updated.idToken;
+  } catch {
+    return admin.idToken || '';
+  }
+}
+
+async function adminFetch(url, options = {}) {
+  const token = await getValidAdminToken();
+  const headers = {
+    ...(options.headers || {}),
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+  };
+  return fetch(url, { ...options, headers, cache: 'no-store' });
+}
+
+/**
  * Admin Projects CRUD
  */
 export async function saveAdminProject(projectData, docId = null) {
   const fields = {
-    title: { stringValue: projectData.title || '' },
+    title: { stringValue: (projectData.title || '').trim() },
     category: { stringValue: projectData.category || 'WordPress Website' },
-    badge: { stringValue: projectData.badge || 'CLIENT PROJECT' },
-    link: { stringValue: projectData.link || '#' },
-    imageUrl: { stringValue: projectData.imageUrl || '' },
-    description: { stringValue: projectData.description || '' },
+    badge: { stringValue: (projectData.badge || 'CLIENT PROJECT').trim() },
+    link: { stringValue: (projectData.link || '#').trim() || '#' },
+    imageUrl: { stringValue: (projectData.imageUrl || '').trim() },
+    description: { stringValue: (projectData.description || '').trim() },
     author: { stringValue: projectData.author || 'Lakhvinder Singh' },
     createdAt: { timestampValue: new Date().toISOString() },
   };
@@ -393,7 +439,7 @@ export async function saveAdminProject(projectData, docId = null) {
   const url = docId ? `${FIRESTORE_BASE}/posts/${docId}` : `${FIRESTORE_BASE}/posts`;
   const method = docId ? 'PATCH' : 'POST';
 
-  const res = await fetch(url, {
+  const res = await adminFetch(url, {
     method,
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ fields }),
@@ -401,6 +447,9 @@ export async function saveAdminProject(projectData, docId = null) {
 
   if (!res.ok) {
     const err = await res.json().catch(() => ({}));
+    if (res.status === 401 || res.status === 403) {
+      throw new Error('Permission denied or session expired. Please log out and log in again.');
+    }
     throw new Error(err.error?.message || 'Failed to save project.');
   }
 
@@ -409,10 +458,15 @@ export async function saveAdminProject(projectData, docId = null) {
 
 export async function deleteAdminProject(docId) {
   if (!docId) throw new Error('Document ID required for deletion.');
-  const res = await fetch(`${FIRESTORE_BASE}/posts/${docId}`, {
+  const res = await adminFetch(`${FIRESTORE_BASE}/posts/${docId}`, {
     method: 'DELETE',
   });
-  if (!res.ok) throw new Error('Failed to delete project.');
+  if (!res.ok) {
+    if (res.status === 401 || res.status === 403) {
+      throw new Error('Permission denied or session expired. Please log out and log in again.');
+    }
+    throw new Error('Failed to delete project.');
+  }
   return true;
 }
 
@@ -421,7 +475,7 @@ export async function deleteAdminProject(docId) {
  */
 export async function fetchAdminMessages() {
   try {
-    const res = await fetch(`${FIRESTORE_BASE}/messages`);
+    const res = await adminFetch(`${FIRESTORE_BASE}/messages`);
     if (!res.ok) return [];
     const data = await res.json();
     if (!data.documents) return [];
@@ -449,7 +503,7 @@ export async function fetchAdminMessages() {
 
 export async function markAdminMessageRead(docId) {
   if (!docId) return;
-  await fetch(`${FIRESTORE_BASE}/messages/${docId}?updateMask.fieldPaths=read`, {
+  await adminFetch(`${FIRESTORE_BASE}/messages/${docId}?updateMask.fieldPaths=read`, {
     method: 'PATCH',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -460,7 +514,7 @@ export async function markAdminMessageRead(docId) {
 
 export async function deleteAdminMessage(docId) {
   if (!docId) return;
-  const res = await fetch(`${FIRESTORE_BASE}/messages/${docId}`, {
+  const res = await adminFetch(`${FIRESTORE_BASE}/messages/${docId}`, {
     method: 'DELETE',
   });
   if (!res.ok) throw new Error('Failed to delete message.');
@@ -472,7 +526,7 @@ export async function deleteAdminMessage(docId) {
  */
 export async function fetchAdminSubscribers() {
   try {
-    const res = await fetch(`${FIRESTORE_BASE}/newsletter`);
+    const res = await adminFetch(`${FIRESTORE_BASE}/newsletter`);
     if (!res.ok) return [];
     const data = await res.json();
     if (!data.documents) return [];
@@ -494,7 +548,7 @@ export async function fetchAdminSubscribers() {
 
 export async function deleteAdminSubscriber(docId) {
   if (!docId) return;
-  const res = await fetch(`${FIRESTORE_BASE}/newsletter/${docId}`, {
+  const res = await adminFetch(`${FIRESTORE_BASE}/newsletter/${docId}`, {
     method: 'DELETE',
   });
   if (!res.ok) throw new Error('Failed to delete subscriber.');

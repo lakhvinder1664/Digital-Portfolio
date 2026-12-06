@@ -143,7 +143,7 @@ export default function AdminDashboard({ onNavigate }) {
 
   // Populate form for editing a project
   const handleEditClick = (proj) => {
-    setEditingDocId(proj.docId || proj.id);
+    setEditingDocId(proj.docId || null);
     setProjectForm({
       title: proj.title || '',
       category: proj.category || 'WordPress Website',
@@ -159,9 +159,13 @@ export default function AdminDashboard({ onNavigate }) {
 
   // Delete Project
   const handleDeleteProject = async (proj) => {
+    if (!proj.docId) {
+      showAlert('error', 'Default fallback items cannot be deleted directly.');
+      return;
+    }
     if (!window.confirm(`Delete project "${proj.title}"? This cannot be undone.`)) return;
     try {
-      await deleteAdminProject(proj.docId || proj.id);
+      await deleteAdminProject(proj.docId);
       showAlert('success', 'Project removed.');
       loadAllData();
     } catch (err) {
