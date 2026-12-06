@@ -509,7 +509,7 @@ export async function markAdminMessageRead(docId) {
     body: JSON.stringify({
       fields: { read: { booleanValue: true } },
     }),
-  }).catch(() => {});
+  }).catch(() => { });
 }
 
 export async function deleteAdminMessage(docId) {

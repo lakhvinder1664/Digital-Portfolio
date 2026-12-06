@@ -5,7 +5,8 @@ const MENU_ITEMS = [
   { id: '01', label: 'HOME', href: '#home', page: 'home' },
   { id: '02', label: 'SERVICES', href: '#services', page: 'services' },
   { id: '03', label: 'PROJECTS', href: '#projects', page: 'projects' },
-  { id: '04', label: 'CONTACT', href: '#contact', page: 'contact' },
+  { id: '04', label: 'PROJECT BRIEF', href: '#/start-project', page: 'brief' },
+  { id: '05', label: 'CONTACT', href: '#contact', page: 'contact' },
 ];
 
 export default function Header({ currentPage = 'home', onNavigate }) {
@@ -14,7 +15,8 @@ export default function Header({ currentPage = 'home', onNavigate }) {
   const getInitialActiveItem = () => {
     if (currentPage === 'services') return '02';
     if (currentPage === 'projects') return '03';
-    if (currentPage === 'contact') return '04';
+    if (currentPage === 'brief') return '04';
+    if (currentPage === 'contact') return '05';
     return '01';
   };
   const [activeItem, setActiveItem] = useState(getInitialActiveItem());
@@ -24,7 +26,8 @@ export default function Header({ currentPage = 'home', onNavigate }) {
   useEffect(() => {
     if (currentPage === 'services') setActiveItem('02');
     else if (currentPage === 'projects') setActiveItem('03');
-    else if (currentPage === 'contact') setActiveItem('04');
+    else if (currentPage === 'brief') setActiveItem('04');
+    else if (currentPage === 'contact') setActiveItem('05');
     else setActiveItem('01');
   }, [currentPage]);
 
@@ -94,7 +97,7 @@ export default function Header({ currentPage = 'home', onNavigate }) {
   const handleStartProjectClick = (e) => {
     e.preventDefault();
     if (onNavigate) {
-      onNavigate('contact');
+      onNavigate('brief');
     }
   };
 

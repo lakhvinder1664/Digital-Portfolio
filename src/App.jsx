@@ -17,6 +17,7 @@ import Footer from './components/Footer';
 import ServicePage from './components/ServicePage';
 import ContactPage from './components/ContactPage';
 import ProjectsPage from './components/ProjectsPage';
+import ServiceBriefPage from './components/ServiceBriefPage';
 import AdminDashboard from './components/AdminDashboard';
 import CustomCursor from './components/CustomCursor';
 import Preloader from './components/Preloader';
@@ -31,7 +32,9 @@ export default function App() {
     const handleHashChange = () => {
       const hash = window.location.hash.toLowerCase();
       let targetPage = 'home';
-      if (hash.includes('project') || hash.includes('work')) {
+      if (hash.includes('start-project') || hash.includes('brief') || hash.includes('request')) {
+        targetPage = 'brief';
+      } else if (hash.includes('project') || hash.includes('work')) {
         targetPage = 'projects';
       } else if (hash.includes('contact')) {
         targetPage = 'contact';
@@ -66,7 +69,10 @@ export default function App() {
     // Switch underlying page and reset scroll while preloader covers screen
     setTimeout(() => {
       setCurrentPage(page);
-      if (page === 'projects') {
+      if (page === 'brief') {
+        window.location.hash = '/start-project';
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      } else if (page === 'projects') {
         window.location.hash = '/projects';
         window.scrollTo({ top: 0, behavior: 'instant' });
       } else if (page === 'contact') {
@@ -111,15 +117,17 @@ export default function App() {
       <main>
         {currentPage === 'admin' ? (
           <AdminDashboard onNavigate={handleNavigate} />
+        ) : currentPage === 'brief' ? (
+          <ServiceBriefPage />
         ) : currentPage === 'projects' ? (
-          <ProjectsPage onStartProject={() => handleNavigate('contact')} />
+          <ProjectsPage onStartProject={() => handleNavigate('brief')} />
         ) : currentPage === 'contact' ? (
           <ContactPage />
         ) : currentPage === 'services' ? (
-          <ServicePage onStartProject={() => handleNavigate('contact')} />
+          <ServicePage onStartProject={() => handleNavigate('brief')} />
         ) : (
           <>
-            <Hero onStartProject={() => handleNavigate('contact')} />
+            <Hero onStartProject={() => handleNavigate('brief')} />
             <BannerSection />
             <SelectedWork onExplore={() => handleNavigate('projects')} />
             <AboutSection />
@@ -131,7 +139,7 @@ export default function App() {
             <SkillsStackSection />
             <TestimonialsSection />
             <FaqSection />
-            <CtaSection onStartProject={() => handleNavigate('contact')} />
+            <CtaSection onStartProject={() => handleNavigate('brief')} />
           </>
         )}
       </main>
