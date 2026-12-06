@@ -37,7 +37,7 @@ export default function CtaSection({ onStartProject, onContact }) {
                 onClick={handleBriefClick}
                 className="cta-contact-btn"
               >
-                START A PROJECT (BRIEF) ↗
+                GET A WEBSITE QUOTE ↗
               </a>
               <a
                 href="#/contact"
@@ -48,7 +48,7 @@ export default function CtaSection({ onStartProject, onContact }) {
               </a>
             </div>
             <p className="cta-helper-note">
-              Need a website quote? Fill the Project Brief. Have a quick question? Use Quick Contact.
+              Want a website built? Get a Website Quote. Just have a quick question? Use Quick Contact.
             </p>
           </div>
 
