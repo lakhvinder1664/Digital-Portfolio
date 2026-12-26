@@ -13,22 +13,6 @@ import {
   deleteAdminSubscriber,
 } from '../services/portfolioService';
 
-import proj1 from '../assets/project-1.jpg';
-import proj2 from '../assets/project-2.jpg';
-import proj3 from '../assets/project-3.jpg';
-import proj4 from '../assets/project-4.jpg';
-import proj5 from '../assets/project-5.jpg';
-import proj6 from '../assets/project-6.jpg';
-
-const PRESET_IMAGES = [
-  { label: 'Project 1 (Pharma Lab)', url: proj1 },
-  { label: 'Project 2 (Healthcare UI)', url: proj2 },
-  { label: 'Project 3 (Manufacturing)', url: proj3 },
-  { label: 'Project 4 (Portal UI)', url: proj4 },
-  { label: 'Project 5 (Veterinary)', url: proj5 },
-  { label: 'Project 6 (Client Themes)', url: proj6 },
-];
-
 export default function AdminDashboard({ onNavigate }) {
   const [adminUser, setAdminUser] = useState(() => getStoredAdmin());
   const [activeTab, setActiveTab] = useState('projects'); // 'projects' | 'add' | 'messages' | 'subscribers'
@@ -456,23 +440,13 @@ export default function AdminDashboard({ onNavigate }) {
             <div className="admin-projects-grid">
               {projects.map((proj, idx) => (
                 <div key={proj.docId || proj.id || idx} className="admin-project-card">
-                  <div className="admin-project-media">
-                    <img
-                      src={proj.imageUrl || proj1}
-                      alt={proj.title}
-                      className="admin-project-thumb"
-                      onError={(e) => {
-                        e.target.src = proj1;
-                      }}
-                    />
-                    <span className="admin-project-badge">{proj.badge || proj.category}</span>
-                  </div>
-
                   <div className="admin-project-details">
-                    <div className="d-flex justify-content-between align-items-start gap-2">
-                      <h3 className="admin-project-title">{proj.title}</h3>
+                    <div className="d-flex justify-content-between align-items-center gap-2 mb-2">
+                      <span className="admin-tag-pill">{proj.badge || proj.category}</span>
                       <span className="admin-project-index">[{proj.id || String(idx + 1).padStart(2, '0')}]</span>
                     </div>
+
+                    <h3 className="admin-project-title">{proj.title}</h3>
 
                     <div className="admin-project-meta">
                       <span className="admin-project-cat">{proj.category}</span>
@@ -596,35 +570,11 @@ export default function AdminDashboard({ onNavigate }) {
               </div>
 
               <div className="admin-form-group">
-                <label className="admin-form-label">PROJECT IMAGE URL OR PRESET ASSET</label>
-                <div className="d-flex gap-2 mb-2 flex-wrap">
-                  {PRESET_IMAGES.map((img, i) => (
-                    <button
-                      key={i}
-                      type="button"
-                      className="admin-tag-pill"
-                      style={{ cursor: 'pointer' }}
-                      onClick={() => setProjectForm({ ...projectForm, imageUrl: img.url })}
-                    >
-                      {img.label}
-                    </button>
-                  ))}
-                </div>
-                <input
-                  type="text"
-                  className="admin-form-input"
-                  placeholder="https://example.com/project-image.jpg or select preset above"
-                  value={projectForm.imageUrl}
-                  onChange={(e) => setProjectForm({ ...projectForm, imageUrl: e.target.value })}
-                />
-              </div>
-
-              <div className="admin-form-group">
                 <label className="admin-form-label">TAGS (COMMA SEPARATED)</label>
                 <input
                   type="text"
                   className="admin-form-input"
-                  placeholder="WordPress, WooCommerce, Bootstrap 5, Pharma Catalog"
+                  placeholder="WordPress, Bootstrap 5, PHP, Pharma Catalog"
                   value={projectForm.tags}
                   onChange={(e) => setProjectForm({ ...projectForm, tags: e.target.value })}
                 />
@@ -650,8 +600,8 @@ export default function AdminDashboard({ onNavigate }) {
                 {formSaving
                   ? 'SAVING TO FIRESTORE...'
                   : editingDocId
-                  ? 'SAVE PROJECT CHANGES ↗'
-                  : 'PUBLISH TO LIVE WEBSITE ↗'}
+                    ? 'SAVE PROJECT CHANGES ↗'
+                    : 'PUBLISH TO LIVE WEBSITE ↗'}
               </button>
             </form>
           </div>
