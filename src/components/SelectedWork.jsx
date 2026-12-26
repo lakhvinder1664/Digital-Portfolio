@@ -105,32 +105,31 @@ export default function SelectedWork({ onExplore }) {
         <div className="work-grid">
           {projects.slice(0, 6).map((p) => (
             <article key={p.id} className="work-card">
-              <div className="work-card-info">
-                {/* Left: Cost/Badge & Title */}
-                <div className="work-card-left">
-                  <span className="work-card-cost" style={{ letterSpacing: '0.5px' }}>{p.cost}</span>
-                  <h3 className="work-card-title">
-                    <a
-                      href={p.link}
-                      target={p.link.startsWith('http') ? '_blank' : '_self'}
-                      rel="noreferrer"
-                      style={{ color: 'inherit', textDecoration: 'none' }}
-                    >
-                      {p.title} ↗
-                    </a>
-                  </h3>
-                </div>
+              <a
+                href={p.link}
+                target={p.link.startsWith('http') ? '_blank' : '_self'}
+                rel="noreferrer"
+                className="work-card-link"
+                title={`View ${p.title}`}
+              >
+                <div className="work-card-info">
+                  {/* Left: Cost/Badge & Title */}
+                  <div className="work-card-left">
+                    <span className="work-card-cost" style={{ letterSpacing: '0.5px' }}>{p.cost}</span>
+                    <h3 className="work-card-title">{p.title} ↗</h3>
+                  </div>
 
-                {/* Center: Category */}
-                <div className="work-card-center">
-                  <span className="work-card-category">{p.category}</span>
-                </div>
+                  {/* Center: Category */}
+                  <div className="work-card-center">
+                    <span className="work-card-category">{p.category}</span>
+                  </div>
 
-                {/* Right: Index */}
-                <div className="work-card-right">
-                  <span className="work-card-index">[{p.id}]</span>
+                  {/* Right: Index */}
+                  <div className="work-card-right">
+                    <span className="work-card-index">[{p.id}]</span>
+                  </div>
                 </div>
-              </div>
+              </a>
             </article>
           ))}
         </div>

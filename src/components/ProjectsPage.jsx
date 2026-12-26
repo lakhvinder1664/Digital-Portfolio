@@ -116,22 +116,21 @@ export default function ProjectsPage({ onStartProject }) {
           <div className="projects-masonry-list">
             {filteredProjects.map((proj, idx) => (
               <article key={proj.id || idx} className="projects-card-item">
-                <div className="projects-card-info">
+                <a
+                  href={proj.link}
+                  target={proj.link?.startsWith('http') ? '_blank' : '_self'}
+                  rel="noreferrer"
+                  className="projects-card-full-link"
+                  title={`View ${proj.title}`}
+                >
+                  <div className="projects-card-info">
                     {/* Meta Row: Badge & Title on Left, Category & Index on Right */}
                     <div className="projects-card-meta-row">
                       <div className="projects-card-meta-left">
                         <span className="projects-card-badge">
                           {proj.badge || proj.category}
                         </span>
-                        <h3 className="projects-card-title">
-                          <a
-                            href={proj.link}
-                            target={proj.link?.startsWith('http') ? '_blank' : '_self'}
-                            rel="noreferrer"
-                          >
-                            {proj.title} ↗
-                          </a>
-                        </h3>
+                        <h3 className="projects-card-title">{proj.title} ↗</h3>
                       </div>
 
                       <div className="projects-card-meta-right">
@@ -151,7 +150,8 @@ export default function ProjectsPage({ onStartProject }) {
                       </div>
                     )}
                   </div>
-                </article>
+                </a>
+              </article>
             ))}
           </div>
         </div>
