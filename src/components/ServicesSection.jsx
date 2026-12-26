@@ -80,7 +80,6 @@ export default function ServicesSection({ onNavigateToServices }) {
     { value: '1+', label: '[ YEARS PRACTICAL EXP ]' },
     { value: '15+', label: '[ LIVE SITES ]' },
     { value: String(approvedCount), label: '[ APPROVED SITES & MOCKUPS ]' },
-    { value: 'DEV', label: '[ RESPONSIVE DEVELOPMENT ]' },
     { value: '10+', label: '[ CORE TECHNOLOGIES ]' },
   ];
 
@@ -208,7 +207,7 @@ export default function ServicesSection({ onNavigateToServices }) {
           })}
         </div>
 
-        {/* Bottom 5-Column Stats Counter Row */}
+        {/* Bottom 4-Column Stats Counter Row */}
         <div className="services-stats-row">
           {statsData.map((stat, idx) => (
             <div key={idx} className="services-stat-col">
