@@ -2078,8 +2078,8 @@ button {
 
 .services-stats-row {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: clamp(20px, 3vw, 40px);
+  grid-template-columns: repeat(5, 1fr);
+  gap: clamp(16px, 2.5vw, 32px);
   padding-top: clamp(60px, 8vw, 100px);
   width: 100%;
 }

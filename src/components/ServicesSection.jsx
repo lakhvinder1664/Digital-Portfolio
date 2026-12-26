@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import booksImg from '../assets/service-books.jpg';
+import { fetchLiveProjects, DEFAULT_PROJECTS } from '../services/portfolioService';
 
 const SERVICES_DATA = [
   {
@@ -56,15 +57,32 @@ const SERVICES_DATA = [
   },
 ];
 
-const STATS_DATA = [
-  { value: '1+', label: '[ YEARS PRACTICAL EXP ]' },
-  { value: '6+', label: '[ FEATURED BUILDS ]' },
-  { value: 'DEV', label: '[ RESPONSIVE DEVELOPMENT ]' },
-  { value: '10+', label: '[ CORE TECHNOLOGIES ]' },
-];
-
 export default function ServicesSection({ onNavigateToServices }) {
   const [activeService, setActiveService] = useState('01');
+  const [approvedCount, setApprovedCount] = useState(DEFAULT_PROJECTS.length);
+
+  useEffect(() => {
+    let isMounted = true;
+    fetchLiveProjects()
+      .then((data) => {
+        if (isMounted && Array.isArray(data) && data.length > 0) {
+          setApprovedCount(data.length);
+        }
+      })
+      .catch(() => {});
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const statsData = [
+    { value: '1+', label: '[ YEARS PRACTICAL EXP ]' },
+    { value: '15+', label: '[ LIVE SITES ]' },
+    { value: String(approvedCount), label: '[ APPROVED SITES & MOCKUPS ]' },
+    { value: 'DEV', label: '[ RESPONSIVE DEVELOPMENT ]' },
+    { value: '10+', label: '[ CORE TECHNOLOGIES ]' },
+  ];
 
   const toggleService = (id) => {
     setActiveService(activeService === id ? null : id);
@@ -190,9 +208,9 @@ export default function ServicesSection({ onNavigateToServices }) {
           })}
         </div>
 
-        {/* Bottom 4-Column Stats Counter Row */}
+        {/* Bottom 5-Column Stats Counter Row */}
         <div className="services-stats-row">
-          {STATS_DATA.map((stat, idx) => (
+          {statsData.map((stat, idx) => (
             <div key={idx} className="services-stat-col">
               <span className="services-stat-value">{stat.value}</span>
               <span className="services-stat-label">{stat.label}</span>
