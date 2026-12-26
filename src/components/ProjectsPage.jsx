@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import CtaSection from './CtaSection';
 import { fetchLiveProjects, DEFAULT_PROJECTS } from '../services/portfolioService';
-import ProjectIconStage from './ProjectIconStage';
 
 export default function ProjectsPage({ onStartProject }) {
   const [projects, setProjects] = useState(DEFAULT_PROJECTS);
@@ -77,28 +76,9 @@ export default function ProjectsPage({ onStartProject }) {
       <section className="projects-grid-section">
         <div className="projects-grid-container">
           <div className="projects-masonry-list">
-            {filteredProjects.map((proj, idx) => {
-              const cardIndex = proj.id || String(idx + 1).padStart(2, '0');
-              return (
-                <article key={proj.id || idx} className="projects-card-item">
-                  <div className="projects-card-media-box">
-                    <a
-                      href={proj.link}
-                      target={proj.link?.startsWith('http') ? '_blank' : '_self'}
-                      rel="noreferrer"
-                      className="projects-card-media-link"
-                      aria-label={`View ${proj.title}`}
-                    >
-                      <ProjectIconStage
-                        title={proj.title}
-                        category={proj.category}
-                        badge={proj.badge || proj.category}
-                        index={cardIndex}
-                      />
-                    </a>
-                  </div>
-
-                  <div className="projects-card-info">
+            {filteredProjects.map((proj, idx) => (
+              <article key={proj.id || idx} className="projects-card-item">
+                <div className="projects-card-info">
                     {/* Meta Row: Badge & Title on Left, Category & Index on Right */}
                     <div className="projects-card-meta-row">
                       <div className="projects-card-meta-left">
@@ -134,8 +114,7 @@ export default function ProjectsPage({ onStartProject }) {
                     )}
                   </div>
                 </article>
-              );
-            })}
+            ))}
           </div>
         </div>
       </section>

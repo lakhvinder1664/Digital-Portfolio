@@ -737,7 +737,17 @@ button {
   display: flex;
   flex-direction: column;
   width: 100%;
-  cursor: pointer;
+  padding: clamp(20px, 2.4vw, 30px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.02);
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+
+.work-card:hover {
+  border-color: var(--color-lime);
+  background-color: rgba(52, 160, 255, 0.04);
+  transform: translateY(-2px);
 }
 
 .work-card-media {
@@ -899,7 +909,7 @@ button {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-top: 18px;
+  gap: 16px;
   width: 100%;
 }
 
@@ -4285,7 +4295,7 @@ button {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   column-gap: clamp(20px, 3vw, 44px);
-  row-gap: clamp(44px, 5.5vw, 80px);
+  row-gap: clamp(20px, 2.8vw, 36px);
   width: 100%;
   min-width: 0;
 }
@@ -4295,7 +4305,17 @@ button {
   flex-direction: column;
   width: 100%;
   min-width: 0;
-  cursor: pointer;
+  padding: clamp(20px, 2.4vw, 30px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.02);
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+
+.projects-card-item:hover {
+  border-color: var(--color-lime);
+  background-color: rgba(52, 160, 255, 0.04);
+  transform: translateY(-2px);
 }
 
 .projects-card-media-box {
@@ -4342,8 +4362,7 @@ button {
 .projects-card-info {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-top: 16px;
+  gap: 14px;
   width: 100%;
   min-width: 0;
 }
@@ -4355,8 +4374,6 @@ button {
   gap: 12px;
   width: 100%;
   min-width: 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  padding-top: 14px;
 }
 
 .projects-card-meta-left {

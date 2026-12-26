@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { fetchLiveProjects } from '../services/portfolioService';
-import ProjectIconStage from './ProjectIconStage';
 
 const INITIAL_PROJECTS = [
   {
@@ -106,23 +105,6 @@ export default function SelectedWork({ onExplore }) {
         <div className="work-grid">
           {projects.slice(0, 6).map((p) => (
             <article key={p.id} className="work-card">
-              <div className="work-card-media">
-                <a
-                  href={p.link}
-                  target={p.link.startsWith('http') ? '_blank' : '_self'}
-                  rel="noreferrer"
-                  style={{ display: 'block', width: '100%', height: '100%' }}
-                  title={`View ${p.title}`}
-                >
-                  <ProjectIconStage
-                    title={p.title}
-                    category={p.category}
-                    badge={p.cost}
-                    index={p.id}
-                  />
-                </a>
-              </div>
-
               <div className="work-card-info">
                 {/* Left: Cost/Badge & Title */}
                 <div className="work-card-left">
