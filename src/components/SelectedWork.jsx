@@ -129,6 +129,10 @@ export default function SelectedWork({ onExplore }) {
                     <span className="work-card-index">[{p.id}]</span>
                   </div>
                 </div>
+
+                <div className="project-mobile-view-row">
+                  <span className="project-mobile-view-btn">VIEW PROJECT ↗</span>
+                </div>
               </a>
             </article>
           ))}

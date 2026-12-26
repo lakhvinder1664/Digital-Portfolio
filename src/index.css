@@ -973,6 +973,33 @@ button {
   text-transform: uppercase;
 }
 
+.project-mobile-view-row {
+  display: none;
+  margin-top: 16px;
+}
+
+.project-mobile-view-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(52, 160, 255, 0.55);
+  background: rgba(52, 160, 255, 0.12);
+  color: var(--color-lime);
+  font-family: var(--font-main);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 991px), (hover: none), (pointer: coarse) {
+  .project-mobile-view-row {
+    display: flex;
+  }
+}
+
 /* ==========================================================================
    6. SECTION 4: ABOUT LAKHVINDER SINGH (Matching Exact User Layout Screenshot)
    ========================================================================== */
