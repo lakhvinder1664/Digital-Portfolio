@@ -131,7 +131,7 @@ export default function SelectedWork({ onExplore }) {
                 </div>
 
                 <div className="project-mobile-view-row">
-                  <span className="project-mobile-view-btn">VIEW PROJECT ↗</span>
+                  <span className="project-mobile-view-btn">VIEW</span>
                 </div>
               </a>
             </article>

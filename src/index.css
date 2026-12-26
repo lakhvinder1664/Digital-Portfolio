@@ -981,17 +981,24 @@ button {
 .project-mobile-view-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 16px;
-  border-radius: 999px;
-  border: 1px solid rgba(52, 160, 255, 0.55);
-  background: rgba(52, 160, 255, 0.12);
-  color: var(--color-lime);
+  justify-content: center;
+  background-color: var(--color-white);
+  color: var(--color-black);
   font-family: var(--font-main);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.06em;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
+  padding: 8px 16px;
+  border-radius: 2px;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.work-card:hover .project-mobile-view-btn,
+.projects-card-item:hover .project-mobile-view-btn {
+  background-color: var(--color-lime);
+  transform: translateY(-1px);
 }
 
 @media (max-width: 991px), (hover: none), (pointer: coarse) {
