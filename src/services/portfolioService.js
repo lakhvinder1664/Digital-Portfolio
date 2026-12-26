@@ -31,9 +31,9 @@ export const DEFAULT_PROJECTS = [
     category: 'WordPress Website',
     badge: 'PHARMACEUTICAL WEBSITE',
     description:
-      'Developed a responsive pharmaceutical website for Accubic Labs using WordPress and WooCommerce. Structured product catalogue with compositions, packaging details, and MRP info. Clean mobile-optimized architecture.',
+      'Developed a responsive pharmaceutical website for Accubic Labs using WordPress. Structured product catalogue with compositions, packaging details, and MRP info. Clean mobile-optimized architecture.',
     link: 'https://hivends.org/accubic-labs/',
-    tags: ['WordPress', 'WooCommerce', 'Bootstrap 5', 'Pharma Catalog'],
+    tags: ['WordPress', 'Bootstrap 5', 'Responsive UI', 'Pharma Catalog'],
     year: '2026',
     author: 'Lakhvinder Singh',
   },

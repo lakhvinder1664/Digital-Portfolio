@@ -23,9 +23,46 @@ export default function ProjectsPage({ onStartProject }) {
 
   const categories = ['ALL', 'WordPress Website', 'UI/UX Mockup', 'Frontend & WordPress'];
 
-  const filteredProjects = activeFilter === 'ALL'
-    ? projects
-    : projects.filter((p) => p.category?.toLowerCase() === activeFilter.toLowerCase());
+  const matchesCategory = (proj, filter) => {
+    if (filter === 'ALL') return true;
+    const cat = (proj.category || '').toLowerCase();
+    const target = filter.toLowerCase();
+    if (cat === target) return true;
+
+    const searchable = [
+      proj.category,
+      proj.badge,
+      proj.title,
+      proj.description,
+      ...(Array.isArray(proj.tags) ? proj.tags : []),
+    ]
+      .filter(Boolean)
+      .join(' ')
+      .toLowerCase();
+
+    if (target === 'wordpress website') {
+      return searchable.includes('wordpress') || cat.includes('live website');
+    }
+    if (target === 'ui/ux mockup') {
+      return (
+        searchable.includes('mockup') ||
+        searchable.includes('ui/ux') ||
+        searchable.includes('figma')
+      );
+    }
+    if (target === 'frontend & wordpress') {
+      return (
+        searchable.includes('frontend') ||
+        searchable.includes('react') ||
+        searchable.includes('bootstrap') ||
+        searchable.includes('wordpress') ||
+        searchable.includes('responsive')
+      );
+    }
+    return false;
+  };
+
+  const filteredProjects = projects.filter((p) => matchesCategory(p, activeFilter));
 
   return (
     <div className="projects-page-wrapper">
@@ -58,6 +95,7 @@ export default function ProjectsPage({ onStartProject }) {
         <div className="projects-filter-bar-inner">
           {categories.map((cat) => {
             const isActive = activeFilter === cat;
+            const count = projects.filter((p) => matchesCategory(p, cat)).length;
             return (
               <button
                 key={cat}
@@ -65,7 +103,7 @@ export default function ProjectsPage({ onStartProject }) {
                 onClick={() => setActiveFilter(cat)}
                 className={`projects-filter-btn ${isActive ? 'active' : ''}`}
               >
-                {cat}
+                {cat} ({count})
               </button>
             );
           })}
